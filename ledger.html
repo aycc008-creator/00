@@ -33,8 +33,8 @@ input,select,textarea{font-family:inherit}
 .hidden{display:none!important}
 #app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px calc(20px + var(--safe))}
 /* 页头 */
-.head{display:flex;align-items:center;gap:9px;margin-bottom:3px}
-.head .ic{width:32px;height:32px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;
+.head{display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.head .ic{width:34px;height:34px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;
   background:linear-gradient(135deg,#C9A8C4,#B7A6C9);box-shadow:0 6px 16px rgba(120,90,130,.28);flex:none}
 .head h1{margin:0;font-size:18px;font-weight:700;letter-spacing:.5px}
 .head .sub{font-size:11px;color:var(--ink2);margin-top:1px}
@@ -115,25 +115,25 @@ input,select,textarea{font-family:inherit}
 #page-add{background:linear-gradient(160deg,#E9F5F0,#E9F1F8 52%,#F1ECF7)}
 #addform .bpan{background:transparent;box-shadow:none;padding:0}
 #page-add .pt{display:none}
-#page-add .chips{display:flex;flex-wrap:wrap;gap:5px}
-#page-add .chip{padding:4px 9px;border-radius:10px;border:none;background:#F4F6F3;color:#9AA3A8;font-size:12px;line-height:1.25;white-space:nowrap;transition:.12s}
+#page-add .chips{display:flex;flex-wrap:wrap;gap:6px}
+#page-add .chip{padding:6px 12px;border-radius:10px;border:none;background:#F4F6F3;color:#9AA3A8;font-size:13px;line-height:1.25;white-space:nowrap;transition:.12s}
 #page-add .chip.on{background:#B7A6C9;color:#fff;font-weight:500}
 #page-add .chip:active{transform:scale(.96)}
-#page-add .frow{margin-bottom:4px}
-#page-add .frow label{display:block;font-size:10.5px;color:#9AA3A8;margin-bottom:2px;font-weight:400}
-#page-add .frow input{width:100%;padding:7px 11px;border-radius:12px;border:none;background:#fff;color:var(--ink);font-size:13px;box-shadow:0 3px 12px rgba(120,110,98,.06)}
+#page-add .frow{margin-bottom:11px}
+#page-add .frow label{display:block;font-size:11.5px;color:#9AA3A8;margin-bottom:3px;font-weight:400}
+#page-add .frow input{width:100%;padding:11px 14px;border-radius:12px;border:none;background:#fff;color:var(--ink);font-size:14px;box-shadow:0 3px 12px rgba(120,110,98,.06)}
 #page-add .frow input:focus{outline:none;box-shadow:0 0 0 2px rgba(183,166,201,.3)}
-#page-add .datepick{position:relative;display:inline-flex;align-items:center;padding:6px 12px;border-radius:14px;border:none;background:#fff;cursor:pointer;box-shadow:0 3px 12px rgba(120,110,98,.06)}
+#page-add .datepick{position:relative;display:inline-flex;align-items:center;padding:7px 14px;border-radius:15px;border:none;background:#fff;cursor:pointer;box-shadow:0 3px 12px rgba(120,110,98,.06)}
 #page-add .datepick .di{display:none}
-#page-add .datepick .dt{font-size:13px;color:var(--ink)}
+#page-add .datepick .dt{font-size:14px;color:var(--ink)}
 #page-add .datepick input[type=date]{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:pointer;border:none;padding:0}
-#page-add .btn{margin-top:1px;padding:8px 0;border-radius:12px;font-size:13px}
+#page-add .btn{margin-top:3px;padding:11px 0;border-radius:14px;font-size:14px}
 .delbtn{background:rgba(201,106,94,.1);color:#C96A5E;font-weight:600;font-size:13px;padding:11px 0;border-radius:13px;width:100%;margin-top:8px}
 .emptyday{padding:18px;text-align:center;color:var(--ink3);font-size:12.5px}
 .sec-h{font-size:13px;font-weight:700;color:var(--ink);margin:16px 2px 10px;padding-left:9px;border-left:3px solid var(--accent);letter-spacing:.5px}
 .sec-block{margin-bottom:4px}
-.curtiles{display:flex;gap:8px;margin-bottom:4px}
-.curtiles .tile{flex:1;padding:4px 6px;border-radius:15px;border:1.5px solid var(--line);background:var(--card);text-align:center;transition:.15s;font-size:22px;line-height:1.2}
+.curtiles{display:flex;gap:8px;margin-bottom:5px}
+.curtiles .tile{flex:1;padding:8px 6px;border-radius:15px;border:1.5px solid var(--line);background:var(--card);text-align:center;transition:.15s;font-size:22px;line-height:1.2}
 .curtiles .tile .t{display:block;font-size:14px;font-weight:600;color:var(--ink)}
 .curtiles .tile .s{display:block;font-size:11px;color:var(--ink3);margin-top:2px}
 .curtiles .tile.on{border-color:var(--accent);background:rgba(183,166,201,.16);box-shadow:0 4px 14px rgba(140,110,160,.18)}
@@ -478,7 +478,7 @@ function formHtml(cur,pre,def){
   '<div class="frow"><label>支付方式</label>'+chipGroup(pre,'pay',pay,p)+'</div>'+
   '<div class="frow"><label>分类</label>'+chipGroup(pre,'cat',LED_CATS,cat)+'</div>'+
   '<div class="frow"><label>类型</label>'+chipGroup(pre,'type',['支出','收入'],type)+'</div>'+
-  '<div class="frow" style="margin-bottom:6px"><label>日期</label><div class="datepick"><span class="di">📅</span><span class="dt" id="'+pre+'_date_txt">'+fmtDateFull(dt)+'</span>'+
+  '<div class="frow" style="margin-bottom:9px"><label>日期</label><div class="datepick"><span class="di">📅</span><span class="dt" id="'+pre+'_date_txt">'+fmtDateFull(dt)+'</span>'+
     '<input id="'+pre+'_date" type="date" value="'+dt+'" onchange="dateChg(\''+pre+'\',this.value)"></div></div>';
 }
 function fmtDateFull(ds){
