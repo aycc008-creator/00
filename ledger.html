@@ -31,9 +31,9 @@ body{
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 input,select,textarea{font-family:inherit}
 .hidden{display:none!important}
-#app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(20px + var(--safe))}
+#app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px calc(20px + var(--safe))}
 /* 页头 */
-.head{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.head{display:flex;align-items:center;gap:9px;margin-bottom:6px}
 .head .ic{width:38px;height:38px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;
   background:linear-gradient(135deg,#C9A8C4,#B7A6C9);box-shadow:0 6px 16px rgba(120,90,130,.28);flex:none}
 .head h1{margin:0;font-size:18px;font-weight:700;letter-spacing:.5px}
@@ -92,7 +92,7 @@ input,select,textarea{font-family:inherit}
 .btbl tr.rf{background:rgba(174,191,201,.15)}
 .btbl td.own{color:var(--ink2);font-weight:600}
 /* 导出按钮 */
-.btn{background:var(--accent);color:#fff;font-size:13px;font-weight:600;padding:9px 0;border-radius:13px;width:100%;
+.btn{background:var(--accent);color:#fff;font-size:13px;font-weight:600;padding:8px 0;border-radius:13px;width:100%;
   box-shadow:0 5px 14px rgba(140,110,160,.25);transition:.15s}
 .btn:active{transform:scale(.98)}
 .btn.soft{background:rgba(183,166,201,.14);color:var(--accent);box-shadow:none}
@@ -111,26 +111,29 @@ input,select,textarea{font-family:inherit}
 .srow .v{flex:1;color:var(--ink)}
 .srow.rec{cursor:pointer}
 .srow.rec:active{background:rgba(183,166,201,.08);border-radius:8px}
+/* 记一笔 · 一屏紧凑 */
+#page-add .bpan{padding:8px 12px}
+#page-add .pt{display:none}
 /* 表单 · 紧凑一屏 */
 .chips{display:flex;flex-wrap:wrap;gap:5px}
-.chip{padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:12.5px;line-height:1.35;white-space:nowrap;transition:.12s}
+.chip{padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:11.5px;line-height:1.35;white-space:nowrap;transition:.12s}
 .chip.on{border-color:var(--accent);background:rgba(183,166,201,.18);color:var(--accent);font-weight:600}
 .chip:active{transform:scale(.95)}
-.frow{margin-bottom:11px}
-.frow label{display:block;font-size:12px;color:var(--ink2);margin-bottom:5px;font-weight:600}
-.frow input{width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px;font-family:inherit;-webkit-appearance:none;appearance:none}
+.frow{margin-bottom:7px}
+.frow label{display:block;font-size:11px;color:var(--ink2);margin-bottom:3px;font-weight:600}
+.frow input{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13px;font-family:inherit;-webkit-appearance:none;appearance:none}
 .frow input:focus{outline:none;border-color:var(--accent)}
 .two{display:flex;gap:8px}.two .frow{flex:1;min-width:0}
-.datepick{position:relative;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:#fff;min-height:40px;cursor:pointer}
+.datepick{position:relative;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;min-height:34px;cursor:pointer}
 .datepick .di{font-size:14px;line-height:1}
-.datepick .dt{font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.datepick .dt{font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .datepick input[type=date]{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:pointer;border:none;padding:0}
 .delbtn{background:rgba(201,106,94,.1);color:#C96A5E;font-weight:600;font-size:13px;padding:11px 0;border-radius:13px;width:100%;margin-top:8px}
 .emptyday{padding:18px;text-align:center;color:var(--ink3);font-size:12.5px}
 .sec-h{font-size:13px;font-weight:700;color:var(--ink);margin:16px 2px 10px;padding-left:9px;border-left:3px solid var(--accent);letter-spacing:.5px}
 .sec-block{margin-bottom:4px}
-.curtiles{display:flex;gap:8px;margin-bottom:9px}
-.curtiles .tile{flex:1;padding:8px 6px;border-radius:15px;border:1.5px solid var(--line);background:var(--card);text-align:center;transition:.15s;font-size:22px;line-height:1.2}
+.curtiles{display:flex;gap:8px;margin-bottom:6px}
+.curtiles .tile{flex:1;padding:6px 6px;border-radius:15px;border:1.5px solid var(--line);background:var(--card);text-align:center;transition:.15s;font-size:22px;line-height:1.2}
 .curtiles .tile .t{display:block;font-size:14px;font-weight:600;color:var(--ink)}
 .curtiles .tile .s{display:block;font-size:11px;color:var(--ink3);margin-top:2px}
 .curtiles .tile.on{border-color:var(--accent);background:rgba(183,166,201,.16);box-shadow:0 4px 14px rgba(140,110,160,.18)}
@@ -245,6 +248,9 @@ input,select,textarea{font-family:inherit}
 .keypad .del{font-size:17px}
 .shake{animation:shk .4s}@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
 
+.histhead{display:flex;align-items:center;margin-bottom:10px}
+.histhead span{font-size:15px;font-weight:700;color:var(--ink)}
+.histhead button{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--accent);background:rgba(183,166,201,.14);border-radius:9px;padding:6px 12px}
 /* toast */
 #toast{position:fixed;left:50%;bottom:calc(64px + var(--safe));transform:translateX(-50%) translateY(20px);z-index:60;
   background:rgba(70,80,91,.88);color:#fff;font-size:12.5px;padding:9px 18px;border-radius:20px;opacity:0;pointer-events:none;transition:.25s}
@@ -266,6 +272,7 @@ input,select,textarea{font-family:inherit}
     <div id="addform"></div>
   </div>
   <div id="page-history" class="page">
+    <div class="histhead"><span>历史记录</span><button onclick="exportAll()">📤 导出数据</button></div>
     <div id="ledgerall"></div>
   </div>
   <div id="page-sum" class="page">
@@ -512,8 +519,7 @@ function formHtml(cur,pre,def){
 }
 function renderAddForm(){
   const cur=curCur;
-  $('#addform').innerHTML='<div class="bpan"><div class="pt">记一笔 · '+(cur==='HKD'?'🇭🇰 港币 HK$':'🇨🇳 人民币 ¥')+'</div>'+
-    formHtml(cur,'a',{})+'<button class="btn" onclick="saveAdd()">保存这一笔</button></div>';
+  $('#addform').innerHTML='<div class="bpan">'+formHtml(cur,'a',{})+'<button class="btn" onclick="saveAdd()">保存这一笔</button></div>';
 }
 function focusAdd(){const a=$('#a_amount');if(a){a.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>a.focus(),250);}}
 function prefillAdd(ds){const el=$('#a_date');if(el)el.value=ds;focusAdd();}
@@ -594,7 +600,21 @@ function buildXlsx(sheets){
   files.push({name:'xl/styles.xml',data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFB7A6C9"/></patternFill></fill></fills><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs></styleSheet>')});
   sheets.forEach((sh,i)=>{files.push({name:'xl/worksheets/sheet'+(i+1)+'.xml',data:enc.encode(xlsxSheetXml(sh.header,sh.rows))});});
   return _zipStore(files);}
+function exportAll(){
+  if(!DB.ledger.length){toast('暂无记录可导出');return;}
+  const head=['日期','类型','币种','金额','分类','详情','支付方式','归属','置顶'];
+  const rows=DB.ledger.map(l=>[l.date||'',l.type||'',l.cur||'',l.amount||'',l.cat||'',l.detail||'',l.pay||'',l.owner||'',l.pin?'是':'']);
+  const bin=buildXlsx([{name:'记账明细',header:head,rows:rows}]);
+  const blob=new Blob([bin],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='记账数据_'+todayStr()+'.xlsx';
+  a.style.position='fixed';a.style.top='-9999px';a.style.left='-9999px';
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);
+  toast('已导出 '+DB.ledger.length+' 条记录');
+}
 function exportLedger(){
+  if(!DB.ledger.length){toast('暂无记录可导出');return;}
   const bin=buildXlsx([{name:'记账',header:['日期','类型','币种','金额','分类','详情','支付方式','归属'],rows:DB.ledger.map(l=>[l.date||'',l.type||'',l.cur||'',l.amount||'',l.cat||'',l.detail||'',l.pay||'',l.owner||''])}]);
   const blob=new Blob([bin],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
