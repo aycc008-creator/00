@@ -168,6 +168,13 @@ input,select,textarea{font-family:inherit}
 .ledfi .r1 .own.per{background:#B7A6C9} .ledfi .r1 .own.fam{background:#A9BFC9}
 .ledfi .r1 .dt{font-size:14px;color:var(--ink);font-weight:500}
 .ledfi .r2{font-size:12px;color:var(--ink2);margin-top:5px}
+/* 导出数据弹层 */
+.expbox textarea{width:100%;height:200px;padding:12px;border-radius:12px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);font-size:12px;font-family:ui-monospace,Menlo,monospace;line-height:1.5;resize:vertical;-webkit-user-select:text;user-select:text}
+.expbox .tip{font-size:11.5px;color:var(--ink2);line-height:1.6;margin:0 0 10px}
+.expbox .acts{display:flex;gap:8px;margin-top:10px}
+.expbox .acts button{flex:1;padding:10px 0;border-radius:11px;font-size:13px;font-weight:600;background:rgba(183,166,201,.14);color:var(--accent)}
+.expbox .acts button.pri{background:var(--accent);color:#fff}
 /* toast */
 #toast{position:fixed;left:50%;bottom:calc(64px + var(--safe));transform:translateX(-50%) translateY(20px);z-index:60;
   background:rgba(70,80,91,.88);color:#fff;font-size:12.5px;padding:9px 18px;border-radius:20px;opacity:0;pointer-events:none;transition:.25s}
@@ -521,30 +528,47 @@ function buildXlsx(sheets){
   files.push({name:'xl/styles.xml',data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFB7A6C9"/></patternFill></fill></fills><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs></styleSheet>')});
   sheets.forEach((sh,i)=>{files.push({name:'xl/worksheets/sheet'+(i+1)+'.xml',data:enc.encode(xlsxSheetXml(sh.header,sh.rows))});});
   return _zipStore(files);}
-/* ============ 导出 CSV（iOS 稳定预览，UTF-8 BOM 中文不乱码） ============ */
+/* ============ 导出：可见数据弹层 + 复制 + 原生分享（iOS 主屏幕稳定） ============ */
+let _expCsv='',_expName='';
 function csvCell(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}
-function downloadCsv(name,head,rows){
-  const csv='\uFEFF'+[head,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');
-  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download=name+'_'+todayStr()+'.csv';
-  a.style.position='fixed';a.style.top='-9999px';a.style.left='-9999px';
-  document.body.appendChild(a);a.click();
-  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1200);
+function buildCsv(head,rows){return '\uFEFF'+[head,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');}
+function showExport(name,head,rows){
+  _expCsv=buildCsv(head,rows);_expName=name+'_'+todayStr()+'.csv';
+  const canShare=!!(navigator.share&&navigator.canShare);
+  openModal('<div class="sheet expbox"><h3>📤 导出数据<span class="x" onclick="closeModal()">×</span></h3>'+
+    '<p class="tip">已生成 '+rows.length+' 条记录。下方框内是完整数据，可<strong>长按全选复制</strong>；iPhone 也可点「分享」存到「文件」App。</p>'+
+    '<textarea id="exptext" readonly>'+esc(_expCsv)+'</textarea>'+
+    '<div class="acts">'+
+      '<button onclick="copyExport()">📋 复制全部</button>'+
+      (canShare?'<button class="pri" onclick="shareExport()">📤 分享 / 存文件</button>':'')+
+    '</div></div>');
+}
+function copyExport(){
+  const t=$('#exptext');if(!t)return;
+  t.focus();t.select();t.setSelectionRange(0,t.value.length);
+  let ok=false;try{ok=document.execCommand('copy');}catch(e){}
+  if(!ok&&navigator.clipboard){navigator.clipboard.writeText(_expCsv).then(()=>toast('已复制，可粘贴到备忘录/Excel')).catch(()=>toast('请长按文字手动复制'));}
+  else toast(ok?'已复制，可粘贴到备忘录/Excel':'请长按文字手动复制');
+}
+function shareExport(){
+  try{
+    const f=new File([_expCsv],_expName,{type:'text/csv'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){
+      navigator.share({files:[f],title:_expName}).catch(()=>{});
+    }else{toast('当前设备不支持文件分享，请用复制');}
+  }catch(e){toast('分享失败，请用复制');}
 }
 function exportAll(){
   if(!DB.ledger.length){toast('暂无记录可导出');return;}
   const head=['日期','类型','币种','金额','分类','详情','支付方式','归属','置顶'];
   const rows=DB.ledger.map(l=>[l.date||'',l.type||'',l.cur||'',l.amount||'',l.cat||'',l.detail||'',l.pay||'',l.owner||'',l.pin?'是':'']);
-  downloadCsv('记账数据',head,rows);
-  toast('已导出 '+DB.ledger.length+' 条记录');
+  showExport('记账数据',head,rows);
 }
 function exportLedger(){
   if(!DB.ledger.length){toast('暂无记录可导出');return;}
   const head=['日期','类型','币种','金额','分类','详情','支付方式','归属'];
   const rows=DB.ledger.map(l=>[l.date||'',l.type||'',l.cur||'',l.amount||'',l.cat||'',l.detail||'',l.pay||'',l.owner||'']);
-  downloadCsv('记账',head,rows);
-  toast('已导出 '+DB.ledger.length+' 条记录');
+  showExport('记账',head,rows);
 }
 /* ============ 密码锁屏（与 00 工作台同一密码） ============ */
 let lockMode='enter',pinBuf=[],pinBuf2=[],pinFirst='';
