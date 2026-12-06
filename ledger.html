@@ -33,8 +33,8 @@ input,select,textarea{font-family:inherit}
 .hidden{display:none!important}
 #app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px calc(20px + var(--safe))}
 /* 页头 */
-.head{display:flex;align-items:center;gap:9px;margin-bottom:6px}
-.head .ic{width:38px;height:38px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;
+.head{display:flex;align-items:center;gap:9px;margin-bottom:3px}
+.head .ic{width:32px;height:32px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;
   background:linear-gradient(135deg,#C9A8C4,#B7A6C9);box-shadow:0 6px 16px rgba(120,90,130,.28);flex:none}
 .head h1{margin:0;font-size:18px;font-weight:700;letter-spacing:.5px}
 .head .sub{font-size:11px;color:var(--ink2);margin-top:1px}
@@ -115,25 +115,25 @@ input,select,textarea{font-family:inherit}
 #page-add{background:linear-gradient(160deg,#E9F5F0,#E9F1F8 52%,#F1ECF7)}
 #addform .bpan{background:transparent;box-shadow:none;padding:0}
 #page-add .pt{display:none}
-#page-add .chips{display:flex;flex-wrap:wrap;gap:9px}
-#page-add .chip{padding:9px 17px;border-radius:13px;border:none;background:#F4F6F3;color:#9AA3A8;font-size:15px;line-height:1.3;white-space:nowrap;transition:.12s}
+#page-add .chips{display:flex;flex-wrap:wrap;gap:5px}
+#page-add .chip{padding:4px 9px;border-radius:10px;border:none;background:#F4F6F3;color:#9AA3A8;font-size:12px;line-height:1.25;white-space:nowrap;transition:.12s}
 #page-add .chip.on{background:#B7A6C9;color:#fff;font-weight:500}
 #page-add .chip:active{transform:scale(.96)}
-#page-add .frow{margin-bottom:20px}
-#page-add .frow label{display:block;font-size:14px;color:#9AA3A8;margin-bottom:9px;font-weight:400}
-#page-add .frow input{width:100%;padding:16px 18px;border-radius:18px;border:none;background:#fff;color:var(--ink);font-size:16px;box-shadow:0 3px 12px rgba(120,110,98,.06)}
+#page-add .frow{margin-bottom:4px}
+#page-add .frow label{display:block;font-size:10.5px;color:#9AA3A8;margin-bottom:2px;font-weight:400}
+#page-add .frow input{width:100%;padding:7px 11px;border-radius:12px;border:none;background:#fff;color:var(--ink);font-size:13px;box-shadow:0 3px 12px rgba(120,110,98,.06)}
 #page-add .frow input:focus{outline:none;box-shadow:0 0 0 2px rgba(183,166,201,.3)}
-#page-add .datepick{position:relative;display:inline-flex;align-items:center;padding:11px 20px;border-radius:20px;border:none;background:#fff;cursor:pointer;box-shadow:0 3px 12px rgba(120,110,98,.06)}
+#page-add .datepick{position:relative;display:inline-flex;align-items:center;padding:6px 12px;border-radius:14px;border:none;background:#fff;cursor:pointer;box-shadow:0 3px 12px rgba(120,110,98,.06)}
 #page-add .datepick .di{display:none}
-#page-add .datepick .dt{font-size:16px;color:var(--ink)}
+#page-add .datepick .dt{font-size:13px;color:var(--ink)}
 #page-add .datepick input[type=date]{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:pointer;border:none;padding:0}
-#page-add .btn{margin-top:4px;padding:13px 0;border-radius:16px;font-size:15px}
+#page-add .btn{margin-top:1px;padding:8px 0;border-radius:12px;font-size:13px}
 .delbtn{background:rgba(201,106,94,.1);color:#C96A5E;font-weight:600;font-size:13px;padding:11px 0;border-radius:13px;width:100%;margin-top:8px}
 .emptyday{padding:18px;text-align:center;color:var(--ink3);font-size:12.5px}
 .sec-h{font-size:13px;font-weight:700;color:var(--ink);margin:16px 2px 10px;padding-left:9px;border-left:3px solid var(--accent);letter-spacing:.5px}
 .sec-block{margin-bottom:4px}
-.curtiles{display:flex;gap:8px;margin-bottom:6px}
-.curtiles .tile{flex:1;padding:6px 6px;border-radius:15px;border:1.5px solid var(--line);background:var(--card);text-align:center;transition:.15s;font-size:22px;line-height:1.2}
+.curtiles{display:flex;gap:8px;margin-bottom:4px}
+.curtiles .tile{flex:1;padding:4px 6px;border-radius:15px;border:1.5px solid var(--line);background:var(--card);text-align:center;transition:.15s;font-size:22px;line-height:1.2}
 .curtiles .tile .t{display:block;font-size:14px;font-weight:600;color:var(--ink)}
 .curtiles .tile .s{display:block;font-size:11px;color:var(--ink3);margin-top:2px}
 .curtiles .tile.on{border-color:var(--accent);background:rgba(183,166,201,.16);box-shadow:0 4px 14px rgba(140,110,160,.18)}
@@ -143,6 +143,8 @@ input,select,textarea{font-family:inherit}
 .curbar button{flex:1;padding:11px 0;border-radius:12px;font-size:13.5px;font-weight:600;border:1.5px solid var(--line);background:var(--card);color:var(--ink2);transition:.15s}
 .curbar button.on{border-color:var(--accent);background:rgba(183,166,201,.16);color:var(--accent);box-shadow:0 3px 10px rgba(140,110,160,.16)}
 /* 历史记录 · 参考图排版 */
+.histhead{display:flex;justify-content:flex-end;margin-bottom:8px}
+.histhead button{font-size:12px;font-weight:600;color:var(--accent);background:rgba(183,166,201,.14);border-radius:9px;padding:6px 12px}
 .histwrap{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:16px 14px}
 .histtitle{font-size:15px;font-weight:600;color:var(--ink2);display:flex;align-items:center;gap:8px;margin-bottom:14px}
 .ledday{border-radius:17px;background:#EEF4F1;padding:13px 12px;margin-bottom:13px}
@@ -168,10 +170,13 @@ input,select,textarea{font-family:inherit}
 .ledfi .r1 .own.per{background:#B7A6C9} .ledfi .r1 .own.fam{background:#A9BFC9}
 .ledfi .r1 .dt{font-size:14px;color:var(--ink);font-weight:500}
 .ledfi .r2{font-size:12px;color:var(--ink2);margin-top:5px}
-/* 导出数据弹层 */
-.expbox textarea{width:100%;height:200px;padding:12px;border-radius:12px;border:1px solid var(--line);
-  background:#fff;color:var(--ink);font-size:12px;font-family:ui-monospace,Menlo,monospace;line-height:1.5;resize:vertical;-webkit-user-select:text;user-select:text}
+/* 导出数据弹层 · 表格呈现 */
 .expbox .tip{font-size:11.5px;color:var(--ink2);line-height:1.6;margin:0 0 10px}
+.exptbl{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:11px;background:#fff}
+.exptbl table{width:100%;border-collapse:collapse;font-size:11px;white-space:nowrap}
+.exptbl th{position:sticky;top:0;background:rgba(183,166,201,.16);color:var(--ink2);font-weight:600;padding:8px 9px;text-align:left}
+.exptbl td{padding:7px 9px;border-bottom:1px dashed var(--line);color:var(--ink)}
+.exptbl tr:last-child td{border-bottom:none}
 .expbox .acts{display:flex;gap:8px;margin-top:10px}
 .expbox .acts button{flex:1;padding:10px 0;border-radius:11px;font-size:13px;font-weight:600;background:rgba(183,166,201,.14);color:var(--accent)}
 .expbox .acts button.pri{background:var(--accent);color:#fff}
@@ -231,7 +236,7 @@ input,select,textarea{font-family:inherit}
     <div id="addform"></div>
   </div>
   <div id="page-history" class="page">
-    <div class="histwrap"><div class="histhead"><span>💰 记账记录</span><button onclick="exportAll()">📤 导出数据</button></div>
+    <div class="histwrap"><div class="histhead"><button onclick="exportAll()">📤 导出数据</button></div>
     <div id="ledgerall"></div></div>
   </div>
   <div id="page-sum" class="page">
@@ -473,7 +478,7 @@ function formHtml(cur,pre,def){
   '<div class="frow"><label>支付方式</label>'+chipGroup(pre,'pay',pay,p)+'</div>'+
   '<div class="frow"><label>分类</label>'+chipGroup(pre,'cat',LED_CATS,cat)+'</div>'+
   '<div class="frow"><label>类型</label>'+chipGroup(pre,'type',['支出','收入'],type)+'</div>'+
-  '<div class="frow" style="margin-bottom:12px"><label>日期</label><div class="datepick"><span class="di">📅</span><span class="dt" id="'+pre+'_date_txt">'+fmtDateFull(dt)+'</span>'+
+  '<div class="frow" style="margin-bottom:6px"><label>日期</label><div class="datepick"><span class="di">📅</span><span class="dt" id="'+pre+'_date_txt">'+fmtDateFull(dt)+'</span>'+
     '<input id="'+pre+'_date" type="date" value="'+dt+'" onchange="dateChg(\''+pre+'\',this.value)"></div></div>';
 }
 function fmtDateFull(ds){
@@ -563,47 +568,49 @@ function buildXlsx(sheets){
   files.push({name:'xl/styles.xml',data:enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFB7A6C9"/></patternFill></fill></fills><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs></styleSheet>')});
   sheets.forEach((sh,i)=>{files.push({name:'xl/worksheets/sheet'+(i+1)+'.xml',data:enc.encode(xlsxSheetXml(sh.header,sh.rows))});});
   return _zipStore(files);}
-/* ============ 导出：可见数据弹层 + 复制 + 原生分享（iOS 主屏幕稳定） ============ */
-let _expCsv='',_expName='';
-function csvCell(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}
-function buildCsv(head,rows){return '\uFEFF'+[head,...rows].map(r=>r.map(csvCell).join(',')).join('\r\n');}
+/* ============ 导出：表格直接呈现 + 下载 Excel + 复制 ============ */
+let _expHead=[],_expRows=[],_expName='';
 function showExport(name,head,rows){
-  _expCsv=buildCsv(head,rows);_expName=name+'_'+todayStr()+'.csv';
-  const canShare=!!(navigator.share&&navigator.canShare);
+  _expHead=head;_expRows=rows;_expName=name+'_'+todayStr();
+  const tbl='<div class="exptbl"><table><thead><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
+    rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
   openModal('<div class="sheet expbox"><h3>📤 导出数据<span class="x" onclick="closeModal()">×</span></h3>'+
-    '<p class="tip">已生成 '+rows.length+' 条记录。下方框内是完整数据，可<strong>长按全选复制</strong>；iPhone 也可点「分享」存到「文件」App。</p>'+
-    '<textarea id="exptext" readonly>'+esc(_expCsv)+'</textarea>'+
-    '<div class="acts">'+
-      '<button onclick="copyExport()">📋 复制全部</button>'+
-      (canShare?'<button class="pri" onclick="shareExport()">📤 分享 / 存文件</button>':'')+
+    '<p class="tip">共 '+rows.length+' 条记录，表格如下。可下载 Excel，或复制后粘贴到 Excel / Numbers。</p>'+
+    tbl+'<div class="acts">'+
+      '<button class="pri" onclick="downloadExcel()">📥 下载 Excel</button>'+
+      '<button onclick="copyExport()">📋 复制表格</button>'+
     '</div></div>');
 }
-function copyExport(){
-  const t=$('#exptext');if(!t)return;
-  t.focus();t.select();t.setSelectionRange(0,t.value.length);
-  let ok=false;try{ok=document.execCommand('copy');}catch(e){}
-  if(!ok&&navigator.clipboard){navigator.clipboard.writeText(_expCsv).then(()=>toast('已复制，可粘贴到备忘录/Excel')).catch(()=>toast('请长按文字手动复制'));}
-  else toast(ok?'已复制，可粘贴到备忘录/Excel':'请长按文字手动复制');
-}
-function shareExport(){
+function downloadExcel(){
+  if(!_expRows||!_expRows.length){toast('暂无记录可导出');return;}
   try{
-    const f=new File([_expCsv],_expName,{type:'text/csv'});
-    if(navigator.canShare&&navigator.canShare({files:[f]})){
-      navigator.share({files:[f],title:_expName}).catch(()=>{});
-    }else{toast('当前设备不支持文件分享，请用复制');}
-  }catch(e){toast('分享失败，请用复制');}
+    const bin=buildXlsx([{name:'记账',header:_expHead,rows:_expRows}]);
+    const blob=new Blob([bin],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download=_expName.replace(/\.csv$/,'')+'.xlsx';
+    a.style.position='fixed';a.style.top='-9999px';a.style.left='-9999px';
+    document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);
+    toast('已开始下载 Excel');
+  }catch(e){toast('下载失败，请用复制表格');}
+}
+function copyExport(){
+  const txt=[_expHead,..._expRows].map(r=>r.join('\t')).join('\n');
+  const fallback=()=>{const t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.top='-9999px';
+    document.body.appendChild(t);t.focus();t.select();let ok=false;try{ok=document.execCommand('copy');}catch(e){}t.remove();
+    toast(ok?'已复制表格，可粘贴到 Excel/Numbers':'请长按表格手动复制');};
+  if(navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>toast('已复制表格，可粘贴到 Excel/Numbers')).catch(fallback);}
+  else fallback();
 }
 function exportAll(){
   if(!DB.ledger.length){toast('暂无记录可导出');return;}
-  const head=['日期','类型','币种','金额','分类','详情','支付方式','归属','置顶'];
-  const rows=DB.ledger.map(l=>[l.date||'',l.type||'',l.cur||'',l.amount||'',l.cat||'',l.detail||'',l.pay||'',l.owner||'',l.pin?'是':'']);
-  showExport('记账数据',head,rows);
+  showExport('记账数据',['日期','类型','币种','金额','分类','详情','支付方式','归属','置顶'],
+    DB.ledger.map(l=>[l.date||'',l.type||'',l.cur||'',l.amount||'',l.cat||'',l.detail||'',l.pay||'',l.owner||'',l.pin?'是':'']));
 }
 function exportLedger(){
   if(!DB.ledger.length){toast('暂无记录可导出');return;}
-  const head=['日期','类型','币种','金额','分类','详情','支付方式','归属'];
-  const rows=DB.ledger.map(l=>[l.date||'',l.type||'',l.cur||'',l.amount||'',l.cat||'',l.detail||'',l.pay||'',l.owner||'']);
-  showExport('记账',head,rows);
+  showExport('记账',['日期','类型','币种','金额','分类','详情','支付方式','归属'],
+    DB.ledger.map(l=>[l.date||'',l.type||'',l.cur||'',l.amount||'',l.cat||'',l.detail||'',l.pay||'',l.owner||'']));
 }
 /* ============ 密码锁屏（与 00 工作台同一密码） ============ */
 let lockMode='enter',pinBuf=[],pinBuf2=[],pinFirst='';
