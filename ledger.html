@@ -29,8 +29,9 @@ body{
   color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased;
 }
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit}
 .hidden{display:none!important}
-#app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px calc(20px + var(--safe))}
+#app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(20px + var(--safe))}
 /* 页头 */
 .head{display:flex;align-items:center;gap:9px;margin-bottom:9px}
 .head .ic{width:38px;height:38px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;
@@ -112,18 +113,18 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .srow.rec:active{background:rgba(183,166,201,.08);border-radius:8px}
 /* 表单 · 紧凑一屏 */
 .chips{display:flex;flex-wrap:wrap;gap:5px}
-.chip{padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:11.5px;line-height:1.35;white-space:nowrap;transition:.12s}
+.chip{padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:12.5px;line-height:1.35;white-space:nowrap;transition:.12s}
 .chip.on{border-color:var(--accent);background:rgba(183,166,201,.18);color:var(--accent);font-weight:600}
 .chip:active{transform:scale(.95)}
-.frow{margin-bottom:7px}
-.frow label{display:block;font-size:11px;color:var(--ink2);margin-bottom:3px;font-weight:600}
-.frow input{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:13px;font-family:inherit;-webkit-appearance:none;appearance:none}
+.frow{margin-bottom:11px}
+.frow label{display:block;font-size:12px;color:var(--ink2);margin-bottom:5px;font-weight:600}
+.frow input{width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px;font-family:inherit;-webkit-appearance:none;appearance:none}
 .frow input:focus{outline:none;border-color:var(--accent)}
 .two{display:flex;gap:8px}.two .frow{flex:1;min-width:0}
-.datepick{position:relative;display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#fff;min-height:34px;cursor:pointer}
+.datepick{position:relative;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:#fff;min-height:40px;cursor:pointer}
 .datepick .di{font-size:14px;line-height:1}
-.datepick .dt{font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.datepick input[type=date]{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;border:none;padding:0;pointer-events:none}
+.datepick .dt{font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.datepick input[type=date]{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:pointer;border:none;padding:0}
 .delbtn{background:rgba(201,106,94,.1);color:#C96A5E;font-weight:600;font-size:13px;padding:11px 0;border-radius:13px;width:100%;margin-top:8px}
 .emptyday{padding:18px;text-align:center;color:var(--ink3);font-size:12.5px}
 .sec-h{font-size:13px;font-weight:700;color:var(--ink);margin:16px 2px 10px;padding-left:9px;border-left:3px solid var(--accent);letter-spacing:.5px}
@@ -330,18 +331,6 @@ function pinHash(p){return sha256hex('00'+p);}
 function setPin(p){DB.pinHash=pinHash(p);save();}
 function checkPin(p){return DB.pinHash===pinHash(p);}
 
-/* 预览示例数据：仅当本机无任何记录时用于展示原版布局，不写入存储、不参与保存/导出 */
-const DEMO=(function(){const now=new Date(),ds=n=>{const d=new Date(now);d.setDate(now.getDate()-n);return todayStr(d);};return [
-  {id:'demo1',date:ds(0),type:'支出',cur:'HKD',amount:120,cat:'餐饮',detail:'早餐',pay:'八达通',owner:'个人'},
-  {id:'demo2',date:ds(0),type:'支出',cur:'CNY',amount:35,cat:'交通',detail:'地铁',pay:'微信',owner:'家庭'},
-  {id:'demo3',date:ds(1),type:'支出',cur:'HKD',amount:268,cat:'购物',detail:'日用品',pay:'visa',owner:'家庭'},
-  {id:'demo4',date:ds(1),type:'收入',cur:'CNY',amount:8000,cat:'其他',detail:'工资',pay:'银行卡',owner:'个人'},
-  {id:'demo5',date:ds(2),type:'支出',cur:'HKD',amount:88,cat:'餐饮',detail:'午饭',pay:'alipay',owner:'个人'},
-  {id:'demo6',date:ds(3),type:'支出',cur:'CNY',amount:156,cat:'居家',detail:'水果',pay:'支付宝',owner:'个人'},
-  {id:'demo7',date:ds(4),type:'支出',cur:'HKD',amount:320,cat:'娱乐',detail:'电影',pay:'八达通',owner:'家庭'}
-];})();
-function dispLedger(){return DB.ledger.length?DB.ledger:DEMO;}
-
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 function $(s){return document.querySelector(s);}
 function todayStr(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -388,7 +377,7 @@ function pinSort(list){return [...list].sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||((b
 function wk(d){const w=['日','一','二','三','四','五','六'];const dt=new Date(d+'T00:00:00');return '周'+w[dt.getDay()];}
 function ledDonut(per,fam){const tot=per+fam;const C=94.2;if(tot<=0)return '<svg width="38" height="38" viewBox="0 0 42 42"><circle cx="21" cy="21" r="15" fill="none" stroke="#eee" stroke-width="6"/></svg>';const aP=(per/tot*C).toFixed(1);const aF=(C-aP).toFixed(1);return '<svg width="38" height="38" viewBox="0 0 42 42"><circle cx="21" cy="21" r="15" fill="none" stroke="#eee" stroke-width="6"/><circle cx="21" cy="21" r="15" fill="none" stroke="#C9A8A4" stroke-width="6" stroke-dasharray="'+aP+' '+C+'" transform="rotate(-90 21 21)"/>'+(fam>0?'<circle cx="21" cy="21" r="15" fill="none" stroke="#A9BFC9" stroke-width="6" stroke-dasharray="'+aF+' '+C+'" stroke-dashoffset="-'+aP+'" transform="rotate(-90 21 21)"/>':'')+'</svg>';}
 function ledFi(l){const sym=l.cur==='HKD'?'HK$':'¥';const own=l.owner==='家庭'?'fam':'per';return '<div class="ledfi" data-del="'+l.id+'" data-del-db="ledger" onclick="editLedger(\''+l.id+'\')"><div class="r1"><span>'+sym+Math.round(l.amount)+'</span><span class="own '+own+'">'+(l.owner||'个人')+'</span><span class="dt">'+(l.detail||l.cat||'')+'</span></div><div class="r2">'+(l.pay||'—')+' · '+(l.cat||'')+'</div></div>';}
-function bindLedgerAll(){const _L=dispLedger();const byDate={};_L.forEach(l=>{(byDate[l.date]=byDate[l.date]||[]).push(l);});
+function bindLedgerAll(){const _L=DB.ledger;if(!_L.length){$('#ledgerall').innerHTML='<div class="bempty">暂无记账记录<br><span style="font-size:11px">去「记一笔」添加第一条吧</span></div>';return;}const byDate={};_L.forEach(l=>{(byDate[l.date]=byDate[l.date]||[]).push(l);});
   const dates=Object.keys(byDate).sort().reverse();let h='';
   const pins=pinSort(_L.filter(l=>l.pin));
   if(pins.length)h='<div class="ledday" style="margin-bottom:10px"><div class="dtop"><span class="ddate">⭐ 置顶</span><span class="dcnt">'+pins.length+' 笔</span></div>'+pins.map(ledFi).join('')+'</div>';
@@ -430,15 +419,15 @@ function bSheet(title,rows){openModal('<div class="sheet"><h3>'+title+'<span cla
 function bLedgerF(){const ym=bcur.ym;
   return bNav(true)+'<div class="btip">点击日期查看当日记账明细；有收入则日期标<b style="color:#C96A5E">红</b>。</div>'+
     bCal(ym,(ds,d,isT)=>{
-      const rec=dispLedger().filter(l=>l.date===ds);
+      const rec=DB.ledger.filter(l=>l.date===ds);
       if(!rec.length)return '<div class="bcell'+(isT?' today':'')+'"><div class="d">'+d+'</div></div>';
       const eH=bLedSum(rec,'支出','HKD'),eC=bLedSum(rec,'支出','CNY'),hasInc=rec.some(l=>l.type==='收入');
       return '<div class="bcell'+(isT?' today':'')+'" onclick="bLedDay(\''+ds+'\')"><div class="d'+(hasInc?' inc':'')+'">'+d+'</div><div class="amt">'+(eH?'HK$'+Math.round(eH):'')+(eC?'<br>¥'+Math.round(eC):'')+'</div></div>';
     });}
-function bLedDay(ds){const rec=dispLedger().filter(l=>l.date===ds);if(!rec.length)return;
+function bLedDay(ds){const rec=DB.ledger.filter(l=>l.date===ds);if(!rec.length)return;
   const eH=bLedSum(rec,'支出','HKD'),eC=bLedSum(rec,'支出','CNY'),iH=bLedSum(rec,'收入','HKD'),iC=bLedSum(rec,'收入','CNY');
   bSheet(bFmt(ds)+' 记账明细',[['支出',bMny(eH,eC)],['收入',bMny(iH,iC)],...rec.map(l=>[l.type==='收入'?'＋':'－',(l.cur==='HKD'?'HK$':'¥')+Math.round(l.amount)+' · '+esc(l.cat||'')+(l.detail?' · '+esc(l.detail):'')+(l.owner?' · '+l.owner:'')])]);}
-function bLedgerM(){const ym=bcur.ym,rec=dispLedger().filter(l=>l.date&&l.date.slice(0,7)===ym);
+function bLedgerM(){const ym=bcur.ym,rec=DB.ledger.filter(l=>l.date&&l.date.slice(0,7)===ym);
   const eH=bLedSum(rec,'支出','HKD'),eC=bLedSum(rec,'支出','CNY'),iH=bLedSum(rec,'收入','HKD'),iC=bLedSum(rec,'收入','CNY');
   const cat={};rec.filter(l=>l.type==='支出').forEach(l=>{const k=l.cat||'其他';cat[k]=cat[k]||{HKD:0,CNY:0};cat[k][l.cur]+=+l.amount||0;});
   const catArr=Object.entries(cat).sort((a,b)=>(b[1].HKD||0)+(b[1].CNY||0)-((a[1].HKD||0)+(a[1].CNY||0))).slice(0,6);
@@ -448,7 +437,6 @@ function bLedgerM(){const ym=bcur.ym,rec=dispLedger().filter(l=>l.date&&l.date.s
   const hkMax=Math.max(1,...catArr.map(x=>x[1].HKD||0),...payArr.map(x=>x[1].HKD||0),own.个人.HKD,own.家庭.HKD);
   const cnyMax=Math.max(1,...catArr.map(x=>x[1].CNY||0),...payArr.map(x=>x[1].CNY||0),own.个人.CNY,own.家庭.CNY);
   let h=bNav(true);
-  if(!rec.length){h+=bEmpty('该月暂无记账记录');return h;}
   h+='<div class="statrow">'+
     '<div class="stat"><div class="v">'+(eH||eC?bMny(eH,eC):'—')+'</div><div class="l">支出（HK$ · ¥）</div></div>'+
     '<div class="stat"><div class="v">'+(iH||iC?bMny(iH,iC):'—')+'</div><div class="l">收入（HK$ · ¥）</div></div></div>';
@@ -458,7 +446,7 @@ function bLedgerM(){const ym=bcur.ym,rec=dispLedger().filter(l=>l.date&&l.date.s
   h+='<div class="bpan"><div class="pt">支付方式</div><div class="hbar">'+payArr.map(x=>bDualBar(x[0],x[1].HKD,x[1].CNY,hkMax,cnyMax)).join('')+'</div></div>';
   return h;}
 function bLedgerY(){const y=+bcur.y;const months=[];
-  for(let m=1;m<=12;m++){const ym=y+'-'+String(m).padStart(2,'0');const rec=dispLedger().filter(l=>l.date&&l.date.slice(0,7)===ym);
+  for(let m=1;m<=12;m++){const ym=y+'-'+String(m).padStart(2,'0');const rec=DB.ledger.filter(l=>l.date&&l.date.slice(0,7)===ym);
     const o={hp:0,hf:0,cp:0,cf:0};
     rec.filter(l=>l.type==='支出').forEach(l=>{const k=l.cur==='HKD'?(l.owner==='家庭'?'hf':'hp'):(l.owner==='家庭'?'cf':'cp');o[k]+=+l.amount||0;});
     months.push({m,rec,...o});}
@@ -515,9 +503,9 @@ function formHtml(cur,pre,def){
   const owner=d.owner||'个人',type=d.type||'支出',p=d.pay||pay[0],cat=d.cat||'餐饮',dt=d.date||todayStr();
   return '<div class="two"><div class="frow"><label>归属</label>'+chipGroup(pre,'owner',['个人','家庭'],owner)+'</div>'+
     '<div class="frow"><label>支出 / 收入</label>'+chipGroup(pre,'type',['支出','收入'],type)+'</div></div>'+
-  '<div class="two"><div class="frow"><label>金额（'+sym+'）</label><input id="'+pre+'_amount" type="number" inputmode="decimal" placeholder="0" value="'+(d.amount||'')+'"></div>'+
-    '<div class="frow"><label>日期</label><div class="datepick" onclick="openDate(\''+pre+'\')"><span class="di">📅</span><span class="dt" id="'+pre+'_date_txt">'+fmtDateBadge(dt)+'</span>'+
-    '<input id="'+pre+'_date" type="date" value="'+dt+'" onchange="dateChg(\''+pre+'\',this.value)"></div></div></div>'+
+  '<div class="frow"><label>金额（'+sym+'）</label><input id="'+pre+'_amount" type="number" inputmode="decimal" placeholder="0" value="'+(d.amount||'')+'"></div>'+
+  '<div class="frow"><label>日期 · 点击选择</label><div class="datepick"><span class="di">📅</span><span class="dt" id="'+pre+'_date_txt">'+fmtDateBadge(dt)+'</span>'+
+    '<input id="'+pre+'_date" type="date" value="'+dt+'" onchange="dateChg(\''+pre+'\',this.value)"></div></div>'+
   '<div class="frow"><label>支出明细</label><input id="'+pre+'_detail" type="text" placeholder="选填" value="'+esc(d.detail||'')+'"></div>'+
   '<div class="frow"><label>支付方式</label>'+chipGroup(pre,'pay',pay,p)+'</div>'+
   '<div class="frow" style="margin-bottom:10px"><label>分类</label>'+chipGroup(pre,'cat',LED_CATS,cat)+'</div>';
